@@ -4,7 +4,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The pro
 and has no tagged releases; everything below is on branch `improve/tldr-catchup-2026-11-13`
 (not yet merged to `main`).
 
-## [Unreleased] - 2026-11-14
+## [Unreleased] - 2026-11-17
 
 ### Added
 - [docs/policy.md](docs/policy.md#indirect-prompt-injection-what-is-covered): a table mapping
@@ -17,6 +17,10 @@ and has no tagged releases; everything below is on branch `improve/tldr-catchup-
 - [docs/audit-integrity.md](docs/audit-integrity.md): a design note, nothing built. It compares a
   hash chain, signed checkpoints and an off-host sink for the audit log, and ends with an open
   question about whether any belongs in this repository.
+
+## [Unreleased] - 2026-11-14
+
+### Added
 - `-halt-file`: a control file (`running` or `halted`) read when a request arrives and at the
   start of every tool-call decision. A missing, unreadable, corrupt, symlinked or oversized file
   halts. Halt, resume and each refusal are audit records (`event` field). See
