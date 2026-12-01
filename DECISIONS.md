@@ -101,3 +101,18 @@ Options:
 Choice: Option 2, agreed by the maintainer. Nothing was built.
 
 Why: It protects only the model-API key, because the credentials the agent's tools use never pass through this proxy. It would make the proxy a long-lived secret holder behind a listener that has no authentication. Authenticating the listener is the cheaper prerequisite and is not scheduled here.
+
+## 2026-12-01 Maintainer answers on the open audit and policy questions
+
+Context: The 2026-11-17 notes (audit integrity, velocity recipe, injection layer map) left several questions to the maintainer. These are the answers. Nothing was built for any of them.
+
+Choices:
+
+1. No policy replay subcommand yet. First measure how many real audit rows are usable for replay; build it only if that number justifies it.
+2. No built-in rate rule until audit rows carry a request id.
+3. Group velocity by `profile` (the audit `profile` field).
+4. Keep the loud skip when `jq` is missing; do not make it silent or a failure.
+5. No audit-integrity option is built yet. If one is ever built, a hash chain comes first.
+6. The layer-map placement in `docs/policy.md` is accepted as is.
+
+Why: Each of these avoids adding code or a promise the audit log cannot yet support. A replay command or rate rule on rows without a request id would measure the wrong thing, and an integrity option is a design question that has no requester yet.
