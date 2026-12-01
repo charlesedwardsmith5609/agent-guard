@@ -146,6 +146,12 @@ repository also holds the scripts used to review it: `scripts/plan-review.sh` an
 `scripts/live-test.sh` and `scripts/live-claude-test.sh` run against the real API. See
 [docs/development.md](docs/development.md).
 
+GitHub Actions (`.github/workflows/ci.yml`) runs `gofmt`, `go vet`, `go test -race -count=1` and
+`govulncheck` on every push to `main` and every pull request, with read-only permissions. Dependabot
+(`.github/dependabot.yml`) opens weekly updates for Go modules and for the actions, each held back
+seven days after release. CI does not run the two helper checks or the secret scan from
+`scripts/check.sh`.
+
 ## Documentation
 
 | Document | What is in it |
